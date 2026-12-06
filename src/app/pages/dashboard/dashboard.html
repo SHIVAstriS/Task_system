@@ -1,0 +1,267 @@
+<div class="dashboard-page">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's what's happening with your tasks.</p>
+        </div>
+
+        <button class="create-btn" (click)="openCreateTask()">
+      <i class="fa-solid fa-plus"></i>
+      Create Task
+    </button>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Tasks</span>
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+            </div>
+
+            <h2>{{ totalTasks }}</h2>
+            <p>All assigned tasks</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>In Progress</span>
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
+            <h2>{{ inProgressTasks }}</h2>
+            <p>Currently working</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Completed</span>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <h2>{{ completedTasks }}</h2>
+            <p>Successfully completed</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Overdue</span>
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+            </div>
+
+            <h2>{{ overdueTasks }}</h2>
+            <p>Past due date</p>
+        </div>
+
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-content">
+
+        <!-- Task Overview -->
+        <div class="dashboard-card task-overview">
+
+            <div class="card-header">
+                <div>
+                    <h3>Task Overview</h3>
+                    <p>Current task status distribution</p>
+                </div>
+
+                <span class="overview-total">{{ totalTasks }} Tasks</span>
+            </div>
+
+            <div class="completion-section">
+
+                <div class="completion-info">
+                    <div>
+                        <h2>{{ completionPercentage }}%</h2>
+                        <span>Completion Rate</span>
+                    </div>
+
+                    <div class="completion-circle" [style.background]="
+              'conic-gradient(#e34b4b ' +
+              completionPercentage +
+              '%, #353535 0)'
+            ">
+                        <div class="circle-inner">
+                            <strong>{{ completedTasks }}</strong>
+                            <span>Done</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="status-list">
+
+                <div class="status-item">
+                    <div class="status-label">
+                        <span class="dot completed-dot"></span> Completed
+                    </div>
+
+                    <strong>{{ completedTasks }}</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill completed-fill" [style.width.%]="completionPercentage">
+                    </div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">
+                        <span class="dot progress-dot"></span> In Progress
+                    </div>
+
+                    <strong>{{ inProgressTasks }}</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill progress-fill-orange" [style.width.%]="inProgressPercentage">
+                    </div>
+                </div>
+
+                <div class="status-item">
+                    <div class="status-label">
+                        <span class="dot overdue-dot"></span> Overdue
+                    </div>
+
+                    <strong>{{ overdueTasks }}</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill overdue-fill" [style.width.%]="overduePercentage">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-card quick-actions">
+
+            <div class="card-header">
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p>Manage your workspace</p>
+                </div>
+            </div>
+
+            <button class="action-item" (click)="openCreateTask()">
+        <div class="action-icon">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="action-text">
+          <strong>Create New Task</strong>
+          <span>Add a task to your workspace</span>
+        </div>
+
+        <i class="fa-solid fa-arrow-right action-arrow"></i>
+      </button>
+
+            <button class="action-item" (click)="openAllTasks()">
+        <div class="action-icon">
+          <i class="fa-solid fa-list-check"></i>
+        </div>
+
+        <div class="action-text">
+          <strong>View All Tasks</strong>
+          <span>Manage and track your tasks</span>
+        </div>
+
+        <i class="fa-solid fa-arrow-right action-arrow"></i>
+      </button>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Tasks -->
+    <div class="dashboard-card recent-tasks">
+
+        <div class="card-header">
+            <div>
+                <h3>Recent Tasks</h3>
+                <p>Your latest added tasks</p>
+            </div>
+
+            <button class="view-all-btn" (click)="openAllTasks()">
+        View All
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>TASK</th>
+                        <th>ASSIGNEE</th>
+                        <th>PROJECT</th>
+                        <th>PRIORITY</th>
+                        <th>STATUS</th>
+                        <th>DUE DATE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (task of recentTasks; track task.id) {
+                    <tr>
+                        <td>
+                            <div class="task-name">
+                                {{ task.name }}
+                            </div>
+                            <span class="task-id">{{ task.id }}</span>
+                        </td>
+
+                        <td>{{ task.employee }}</td>
+
+                        <td>{{ task.project }}</td>
+
+                        <td>
+                            <span class="priority" [class.urgent]="task.priority === 'Urgent'" [class.high]="task.priority === 'High'" [class.medium]="task.priority === 'Medium'" [class.low]="task.priority === 'Low'">
+                  {{ task.priority }}
+                </span>
+                        </td>
+
+                        <td>
+                            <span class="status" [class.status-completed]="task.status === 'Completed'" [class.status-progress]="task.status === 'In Progress'" [class.status-overdue]="task.status === 'Overdue'" [class.status-todo]="task.status === 'Todo'">
+                  {{ task.status }}
+                </span>
+                        </td>
+
+                        <td>{{ task.dueDate || '-' }}</td>
+                    </tr>
+                    } @if (recentTasks.length === 0) {
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <p>No tasks available yet.</p>
+                            <button (click)="openCreateTask()">Create your first task</button>
+                        </td>
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

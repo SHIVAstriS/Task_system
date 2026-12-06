@@ -1,0 +1,119 @@
+
+$sidebar-bg: #1d1d1d;
+$border: #353535;
+$text: #d5d5d5;
+$muted: #858585;
+$active-bg: #343434;
+$red: #b83232;
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: calc(100vh - 54px);
+
+  position: fixed;
+  top: 54px;
+  left: 0;
+
+  background: $sidebar-bg;
+  border-right: 1px solid $border;
+  padding: 28px 14px;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* MENU SECTION */
+.menu-section {
+  margin-bottom: 32px;
+}
+
+/* SECTION HEADING */
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: $muted;
+  letter-spacing: 1px;
+  margin: 0 0 14px 12px;
+}
+
+/* MENU ITEM */
+.menu-item {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 14px;
+  margin-bottom: 4px;
+
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+
+  color: $text;
+  font-size: 14px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* MENU ICON */
+.menu-icon {
+  width: 20px;
+  font-size: 18px;
+  color: $muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HOVER */
+.menu-item:hover {
+  background: #292929;
+  color: white;
+}
+
+/* ACTIVE ITEM */
+.menu-item.active {
+  background: $active-bg;
+  color: white;
+  font-weight: 600;
+}
+
+.menu-item.active .menu-icon {
+  color: $red;
+}
+
+/* MANAGEMENT */
+.management {
+  margin-top: 35px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .sidebar {
+    width: 65px;
+    min-width: 65px;
+    padding: 25px 8px;
+  }
+
+  .section-title {
+    font-size: 0;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .menu-item span:last-child {
+    display: none;
+  }
+
+  .menu-icon {
+    font-size: 19px;
+  }
+}

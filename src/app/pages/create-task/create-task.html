@@ -1,0 +1,153 @@
+<div class="create-task-page">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+
+        <p class="breadcrumb">
+            TASK OPERATIONS / {{ editTaskId ? 'EDIT ASSIGNMENT' : 'NEW ASSIGNMENT' }}
+        </p>
+
+        <h1>{{ editTaskId ? 'Edit task' : 'Create task' }}</h1>
+
+        <p class="page-description">
+            {{ editTaskId ? 'Update task details, assignment, and schedule.' : 'Set a clear outcome, choose an owner, and schedule the work.' }}
+        </p>
+
+    </div>
+
+
+    <!-- TASK FORM CARD -->
+    <div class="task-card">
+
+        <div class="card-heading">
+            <h2>Task information</h2>
+            <p>Fields marked with an asterisk are required.</p>
+        </div>
+
+
+        <form #taskForm="ngForm" (ngSubmit)="saveTask(taskForm)">
+
+            <!-- TASK TITLE -->
+            <div class="form-group full-width">
+
+                <label for="taskTitle">Task title *</label>
+
+                <input type="text" id="taskTitle" name="taskTitle" placeholder="Enter task name" [(ngModel)]="taskTitle" required />
+
+            </div>
+
+
+            <!-- EMPLOYEE AND PROJECT -->
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="employee">Employee name *</label>
+
+                    <input type="text" id="employee" name="employee" placeholder="Enter employee name" [(ngModel)]="employee" required />
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="project">Project name</label>
+
+                    <input type="text" id="project" name="project" placeholder="Enter project name" [(ngModel)]="project" />
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIORITY AND STATUS -->
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="priority">Priority</label>
+
+                    <select id="priority" name="priority" [(ngModel)]="priority">
+
+                        <option value="Urgent">Urgent</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="status">Status</label>
+
+                    <select id="status" name="status" [(ngModel)]="status">
+
+                        <option value="Todo">To do</option>
+                        <option value="In Progress">In progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Overdue">Overdue</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- START DATE AND DUE DATE -->
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="startDate">Start date</label>
+
+                    <input type="date" id="startDate" name="startDate" [(ngModel)]="startDate" />
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="dueDate">Due date *</label>
+
+                    <input type="date" id="dueDate" name="dueDate" [(ngModel)]="dueDate" [min]="startDate || null" required />
+
+                </div>
+
+            </div>
+
+
+            <!-- DATE ERROR -->
+            @if (dateError) {
+            <p class="error-message">
+                {{ dateError }}
+            </p>
+            }
+
+
+            <!-- FORM BUTTONS -->
+            <div class="form-footer">
+
+                <button type="button" class="cancel-btn" (click)="cancelTask()">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="submit" class="save-btn">
+
+                    {{ editTaskId ? 'Update task' : 'Save task' }}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,65 @@
+<aside class="sidebar">
+
+    <!-- WORKSPACE SECTION -->
+    <div class="menu-section">
+
+        <p class="section-title">WORKSPACE</p>
+
+        <button class="menu-item" [class.active]="activeItem === 'Dashboard'" (click)="selectItem('Dashboard', 'dashboard')">
+
+      <span class="menu-icon">▦</span>
+      <span>Dashboard</span>
+    </button>
+
+        <button class="menu-item" [class.active]="activeItem === 'My Tasks'" (click)="selectItem('My Tasks', 'my-tasks')">
+
+      <span class="menu-icon">☑</span>
+      <span>My Tasks</span>
+    </button>
+
+        <button class="menu-item" [class.active]="activeItem === 'All Tasks'" (click)="selectItem('All Tasks', 'all-tasks')">
+
+      <span class="menu-icon">▤</span>
+      <span>All Tasks</span>
+    </button>
+
+        <button class="menu-item" [class.active]="activeItem === 'Calendar'" (click)="selectItem('Calendar', 'calendar')">
+
+      <span class="menu-icon">▦</span>
+      <span>Calendar</span>
+    </button>
+
+    </div>
+
+    <!-- MANAGEMENT SECTION -->
+    <div class="menu-section management">
+
+        <p class="section-title">MANAGEMENT</p>
+
+        <button class="menu-item" [class.active]="activeItem === 'Employees'" (click)="selectItem('Employees', 'employees')">
+
+      <span class="menu-icon">♙</span>
+      <span>Employees</span>
+    </button>
+
+        <button class="menu-item" [class.active]="activeItem === 'Analytics'" (click)="selectItem('Analytics', 'analytics')">
+
+      <span class="menu-icon">▥</span>
+      <span>Analytics</span>
+    </button>
+
+        <button class="menu-item" [class.active]="activeItem === 'Notifications'" (click)="selectItem('Notifications', 'notifications')">
+
+      <span class="menu-icon">♧</span>
+      <span>Notifications</span>
+    </button>
+
+        <button class="menu-item" [class.active]="activeItem === 'Settings'" (click)="selectItem('Settings', 'settings')">
+
+      <span class="menu-icon">⚙</span>
+      <span>Settings</span>
+    </button>
+
+    </div>
+
+</aside>

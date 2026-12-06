@@ -1,0 +1,20 @@
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.layout-container {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 54px;
+}
+
+.main-content {
+    margin-left: 220px;
+    margin-bottom: 0px;
+    min-height: calc(100vh - 54px);
+    padding: 20px;
+    background: #252525;
+    overflow-x: hidden;
+}
