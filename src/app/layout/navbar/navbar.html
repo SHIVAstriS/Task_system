@@ -1,0 +1,67 @@
+<header class="navbar">
+
+  <!-- Brand Section -->
+  <div class="brand-section">
+
+    <div class="brand-logo">
+      <span>R</span>
+    </div>
+
+    <h2>Relay</h2>
+
+
+    <button class="sidebar-toggle" (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+  </div>
+
+  <!-- Navbar Main Section -->
+  <div class="navbar-main">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <span>Workspace</span>
+      <span class="separator">›</span>
+      <span class="current-page">{{ currentPage }}</span>
+    </div>
+
+    <!-- Navbar Actions -->
+    <div class="navbar-actions">
+
+      <!-- Search -->
+      <div class="search-box">
+
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg>
+
+        <input type="text" placeholder="Search anything..." />
+
+
+
+      </div>
+
+      <!-- Notification -->
+      <button class="notification">
+        <svg viewBox="0 0 24 24">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+          <path d="M10 21h4" />
+        </svg>
+      </button>
+
+      <!-- Profile -->
+      <div class="profile">
+        S
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

@@ -1,0 +1,468 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  background: #111111;
+  color: #f5f5f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.calendar-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 10px 11px 40px;
+  background: #111111;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+// PAGE HEADER
+
+.page-header {
+  position: relative;
+  margin-bottom: 17px;
+
+  .breadcrumb {
+    color: #e34b4b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 7px;
+  }
+
+  h1 {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: #929292;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+.header-actions {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 7px;
+
+  button {
+    height: 31px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .today-btn {
+    background: #202020;
+    color: #f5f5f5;
+    border: 1px solid #303030;
+
+    &:hover {
+      background: #303030;
+    }
+  }
+
+  .create-btn {
+    background: #c92f35;
+    color: white;
+    border: 1px solid #c92f35;
+
+    &:hover {
+      background: #e04449;
+    }
+  }
+}
+
+
+// MAIN LAYOUT
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 11px;
+  align-items: start;
+}
+
+
+// CALENDAR CARD
+
+.calendar-card {
+  background: #1d1d1d;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.calendar-toolbar {
+  height: 55px;
+  padding: 0 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #303030;
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  button {
+    height: 31px;
+    border-radius: 6px;
+    background: #1d1d1d;
+    color: #eeeeee;
+    border: 1px solid #303030;
+    cursor: pointer;
+    font-size: 12px;
+
+    &:hover {
+      background: #303030;
+    }
+  }
+
+  .nav-btn {
+    width: 27px;
+    font-size: 18px;
+  }
+
+  .view-btn {
+    padding: 0 11px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+}
+
+
+// WEEK HEADER
+
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 40px;
+  background: #191919;
+  border-bottom: 1px solid #303030;
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
+  color: #a1a1a1;
+  font-size: 9px;
+  font-weight: 600;
+  border-right: 1px solid #303030;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+
+// CALENDAR GRID
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-cell {
+  min-width: 0;
+  height: 78px;
+  padding: 6px 5px;
+  background: #1d1d1d;
+  border-right: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+  overflow: hidden;
+
+  &:nth-child(7n) {
+    border-right: none;
+  }
+}
+
+.date-number {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #eeeeee;
+  margin-bottom: 5px;
+}
+
+.other-month {
+  .date-number {
+    color: #696969;
+  }
+}
+
+.today-cell {
+  background: #2a1b1c;
+  outline: 1px solid #b93238;
+  outline-offset: -1px;
+
+  .date-number {
+    color: #ffffff;
+  }
+}
+
+.today-label {
+  color: #ef555b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+
+// TASK EVENTS
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.event {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 3px 4px;
+  border-radius: 4px;
+  font-size: 8px;
+  line-height: 1.3;
+  cursor: default;
+}
+
+.event.high {
+  color: #ffaaaa;
+  background: #4a2928;
+}
+
+.event.medium {
+  color: #f0d18b;
+  background: #493d24;
+}
+
+.event.low {
+  color: #a6d7b7;
+  background: #263d32;
+}
+
+
+// DEADLINES SIDEBAR
+
+.deadlines-card {
+  background: #1d1d1d;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  padding: 14px 13px;
+  min-width: 0;
+}
+
+.deadlines-header {
+  border-bottom: 1px solid #303030;
+  padding-bottom: 12px;
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: #929292;
+    font-size: 10px;
+    margin: 0;
+  }
+}
+
+.deadline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.deadline-item {
+  padding: 17px 0 16px;
+  border-bottom: 1px solid #303030;
+
+  .deadline-date {
+    display: block;
+    color: #ed555b;
+    font-size: 9px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    color: #f2f2f2;
+    font-size: 11px;
+    font-weight: 500;
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+}
+
+.deadline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+
+  .project-name {
+    color: #929292;
+    font-size: 9px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.priority-badge {
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.high {
+    color: #f0bd87;
+    background: #493326;
+  }
+
+  &.medium {
+    color: #f0d18b;
+    background: #493d24;
+  }
+
+  &.low {
+    color: #a6d7b7;
+    background: #263d32;
+  }
+}
+
+
+// OVERDUE SECTION
+
+.overdue-section {
+  padding-top: 14px;
+}
+
+.overdue-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ed6266;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.overdue-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ed6266;
+}
+
+.overdue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+
+  span {
+    font-size: 10px;
+    color: #e6e6e6;
+  }
+
+  small {
+    color: #929292;
+    font-size: 9px;
+  }
+}
+
+.no-overdue,
+.empty-state {
+  color: #858585;
+  font-size: 10px;
+  padding: 12px 0;
+}
+
+
+// RESPONSIVE DESIGN
+
+@media (max-width: 900px) {
+
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+
+  .calendar-cell {
+    height: 90px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .calendar-page {
+    padding: 12px;
+  }
+
+  .page-header {
+    padding-bottom: 45px;
+  }
+
+  .header-actions {
+    left: 0;
+    right: auto;
+    bottom: 0;
+  }
+
+  .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-cell {
+    height: 85px;
+    padding: 5px 3px;
+  }
+
+  .weekday {
+    padding-left: 3px;
+    font-size: 8px;
+  }
+
+  .event {
+    font-size: 7px;
+  }
+
+  .date-number {
+    font-size: 9px;
+  }
+
+  .deadlines-card {
+    width: 100%;
+  }
+
+}

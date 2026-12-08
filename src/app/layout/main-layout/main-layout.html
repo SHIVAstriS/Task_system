@@ -1,0 +1,33 @@
+
+<div class="app-layout">
+
+    <app-navbar
+        (toggleSidebar)="toggleSidebar()">
+    </app-navbar>
+
+    <div class="layout-container">
+
+        <app-sidebar
+            [isOpen]="sidebarOpen"
+            (closeSidebar)="closeSidebar()">
+        </app-sidebar>
+
+        <!-- Mobile backdrop -->
+        @if (sidebarOpen) {
+            <div
+                class="sidebar-backdrop"
+                (click)="closeSidebar()">
+            </div>
+        }
+
+        <main
+            class="main-content"
+            [class.expanded]="!sidebarOpen">
+
+            <router-outlet></router-outlet>
+
+        </main>
+
+    </div>
+
+</div>

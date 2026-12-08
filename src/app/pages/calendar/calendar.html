@@ -1,0 +1,222 @@
+
+<div class="calendar-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div class="breadcrumb">
+      WORKSPACE / SCHEDULE
+    </div>
+
+    <h1>Calendar</h1>
+
+    <p>
+      Plan around upcoming handoffs and see deadlines at a glance.
+    </p>
+
+    <div class="header-actions">
+      <button class="today-btn" (click)="goToToday()">
+        Today
+      </button>
+
+      <button class="create-btn" (click)="createTask()">
+        + Create task
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="calendar-layout">
+
+    <!-- CALENDAR SECTION -->
+    <section class="calendar-card">
+
+      <!-- CALENDAR HEADER -->
+      <div class="calendar-toolbar">
+
+        <h2>{{ monthLabel }}</h2>
+
+        <div class="calendar-controls">
+
+          <button
+            class="nav-btn"
+            (click)="previousMonth()">
+            ‹
+          </button>
+
+          <button
+            class="nav-btn"
+            (click)="nextMonth()">
+            ›
+          </button>
+
+          <button class="view-btn">
+            Month ⌄
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- WEEK DAYS -->
+      <div class="week-header">
+
+        @for (day of weekDays; track day) {
+          <div class="weekday">
+            {{ day }}
+          </div>
+        }
+
+      </div>
+
+
+      <!-- CALENDAR GRID -->
+      <div class="calendar-grid">
+
+        @for (day of calendarDays; track day.date.getTime()) {
+
+          <div
+            class="calendar-cell"
+            [class.other-month]="!day.isCurrentMonth"
+            [class.today-cell]="day.isToday">
+
+            <div class="date-number">
+
+              <span>{{ day.day }}</span>
+
+              @if (day.isToday) {
+                <span class="today-label">TODAY</span>
+              }
+
+            </div>
+
+
+            <!-- TASK EVENTS -->
+            <div class="event-list">
+
+              @for (task of day.tasks; track task.id) {
+
+                <div
+                  class="event"
+                  [ngClass]="getPriorityClass(task.priority)"
+                  [title]="task.name">
+
+                  {{ task.name }}
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="deadlines-card">
+
+      <div class="deadlines-header">
+
+        <h2>Upcoming deadlines</h2>
+
+        <p>
+          Next 7 days · {{ upcomingTasks.length }} deadlines
+        </p>
+
+      </div>
+
+
+      <!-- UPCOMING TASKS -->
+      <div class="deadline-list">
+
+        @for (task of upcomingTasks; track task.id) {
+
+          <div class="deadline-item">
+
+            <span class="deadline-date">
+              {{ getTaskDate(task.dueDate) }}
+            </span>
+
+            <h3>{{ task.name }}</h3>
+
+            <div class="deadline-meta">
+
+              <span class="project-name">
+                {{ task.project || 'General' }}
+              </span>
+
+              <span
+                class="priority-badge"
+                [ngClass]="getPriorityClass(task.priority)">
+
+                {{ task.priority || 'Medium' }}
+
+              </span>
+
+            </div>
+
+          </div>
+
+        }
+
+        @if (upcomingTasks.length === 0) {
+
+          <div class="empty-state">
+            No upcoming deadlines
+          </div>
+
+        }
+
+      </div>
+
+
+      <!-- OVERDUE SECTION -->
+      <div class="overdue-section">
+
+        <div class="overdue-title">
+
+          <span class="overdue-dot"></span>
+
+          <span>Overdue deadlines</span>
+
+        </div>
+
+        @for (task of overdueTasks; track task.id) {
+
+          <div class="overdue-item">
+
+            <span>{{ task.name }}</span>
+
+            <small>
+              {{ task.project || 'General' }} ·
+              {{ getTaskDate(task.dueDate) }}
+            </small>
+
+          </div>
+
+        }
+
+        @if (overdueTasks.length === 0) {
+
+          <div class="no-overdue">
+            No overdue deadlines
+          </div>
+
+        }
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>

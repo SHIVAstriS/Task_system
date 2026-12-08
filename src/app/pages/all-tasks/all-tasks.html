@@ -1,0 +1,341 @@
+<div class="all-tasks-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div class="page-heading">
+            <div class="breadcrumb">
+                WORKSPACE / TASK OPERATIONS
+            </div>
+
+            <h1>All Tasks</h1>
+
+            <p>
+                Manage assignments, priorities, and deadlines across your team.
+            </p>
+        </div>
+
+        <div class="header-section">
+            <button class="create-task-btn" (click)="openCreateTask()">
+                <span>+</span>
+                Create Task
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- TASK TABS -->
+    <div class="task-tabs">
+
+        <button class="tab-item" [class.active]="activeTab === 'All Tasks'" (click)="activeTab = 'All Tasks'">
+
+            All Tasks
+            <span>{{ tasks.length }}</span>
+
+        </button>
+
+        <button class="tab-item" [class.active]="activeTab === 'In Progress'" (click)="activeTab = 'In Progress'">
+
+            In Progress
+            <span>{{ tasks.filter(t => t.status === 'In Progress').length }}</span>
+
+        </button>
+
+        <button class="tab-item" [class.active]="activeTab === 'Completed'" (click)="activeTab = 'Completed'">
+
+            Completed
+            <span>{{ tasks.filter(t => t.status === 'Completed').length }}</span>
+
+        </button>
+
+        <button class="tab-item" [class.active]="activeTab === 'Overdue'" (click)="activeTab = 'Overdue'">
+
+            Overdue
+            <span>{{ tasks.filter(t => t.status === 'Overdue').length }}</span>
+
+        </button>
+
+    </div>
+
+
+    <!-- FILTER TOOLBAR -->
+    <div class="filter-toolbar">
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <input type="text" placeholder="Search tasks..." [(ngModel)]="searchText" />
+
+            <span class="shortcut">⌘ K</span>
+
+        </div>
+
+
+        <!-- STATUS FILTER -->
+        <div class="status-filter">
+
+            <select [value]="selectedStatus" (change)="onStatusChange($event)">
+
+                <option value="All">Status</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Todo">Todo</option>
+                <option value="Overdue">Overdue</option>
+
+            </select>
+
+            <span class="dropdown-icon">
+                <i class="fa-solid fa-chevron-down"></i>
+            </span>
+
+        </div>
+
+
+        <!-- PRIORITY FILTER -->
+        <div class="priority-filter">
+
+            <select [value]="selectedPriority" (change)="onPriorityChange($event)">
+
+                <option value="All">Priority</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+                <option value="Urgent">Urgent</option>
+
+            </select>
+
+            <span class="dropdown-icon">
+                <i class="fa-solid fa-chevron-down"></i>
+            </span>
+
+        </div>
+
+
+        <!-- EMPLOYEE FILTER -->
+        <div class="employee-filter">
+
+            <select [value]="selectedEmployee" (change)="onEmployeeChange($event)">
+
+                <option value="All">Employee</option>
+
+                @for (employee of employees; track employee) {
+                    <option [value]="employee">{{ employee }}</option>
+                }
+
+            </select>
+
+            <span class="dropdown-icon">
+                <i class="fa-solid fa-chevron-down"></i>
+            </span>
+
+        </div>
+
+
+        <!-- START DATE FILTER -->
+        <div class="due-date-filter">
+
+            <input type="date" [value]="selectedStartDate" (change)="onStartDateChange($event)" title="Filter by Start Date" />
+
+        </div>
+
+
+        <!-- DUE DATE FILTER -->
+        <div class="due-date-filter">
+
+            <input type="date" [value]="selectedDueDate" (change)="onDueDateChange($event)" title="Filter by Due Date" />
+
+        </div>
+
+
+        <!-- SORT -->
+        <div class="sort-filter">
+
+            <select [value]="selectedSort" (change)="onSortChange($event)">
+
+                <option value="Newest">Sort: Newest</option>
+                <option value="Oldest">Oldest</option>
+                <option value="Due Date">Due Date</option>
+                <option value="Priority">Priority</option>
+
+            </select>
+
+            <span class="dropdown-icon">
+                <i class="fa-solid fa-chevron-down"></i>
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK TABLE -->
+    <div class="tasks-table-toolbar">
+
+        <table class="tasks-table">
+
+            <thead>
+                <tr>
+                    <th>TASK</th>
+                    <th>ASSIGNEE</th>
+                    <th>PRIORITY</th>
+                    <th>STATUS</th>
+                    <th>START DATE</th>
+                    <th>DUE DATE</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                @for (task of filteredTasks; track task.id) {
+
+                <tr>
+
+                    <!-- TASK DETAILS -->
+                    <td>
+                        <div class="task-info">
+
+                            <span class="task-name">
+                                    {{ task.name }}
+                                </span>
+
+                            <span class="task-id">
+                                    {{ task.id }}
+                                </span>
+
+                        </div>
+                    </td>
+
+
+                    <!-- ASSIGNEE -->
+                    <td>
+                        <div class="assignee">
+                            <span>{{ task.employee }}</span>
+                        </div>
+                    </td>
+
+
+                    <!-- PRIORITY -->
+                    <td>
+
+                        <span class="priority" [class.urgent]="task.priority === 'Urgent'" [class.high]="task.priority === 'High'" [class.medium]="task.priority === 'Medium'" [class.low]="task.priority === 'Low'">
+
+                                {{ task.priority }}
+
+                            </span>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+                    <td>
+
+                        <span class="status" [class.in-progress]="task.status === 'In Progress'" [class.completed]="task.status === 'Completed'" [class.to-do]="task.status === 'Todo'" [class.overdue]="task.status === 'Overdue'">
+
+                                {{ task.status }}
+
+                            </span>
+
+                    </td>
+
+
+                    <!-- DATES -->
+                    <td>{{ task.startDate }}</td>
+
+                    <td>{{ task.dueDate }}</td>
+
+
+                    <!-- ACTIONS -->
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <button class="edit-btn" title="Edit Task" (click)="editTask(task)">
+
+                             <i class="fa-solid fa-pen"></i>
+
+                           </button>
+
+                            <button class="delete-btn" title="Delete Task" (click)="openDeletePopup(task)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No tasks found.
+                    </td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION POPUP -->
+@if (showDeletePopup && selectedTask) {
+
+<div class="delete-overlay" (click)="closeDeletePopup()">
+
+    <div class="delete-modal" (click)="$event.stopPropagation()">
+
+
+        <!-- DELETE ICON -->
+        <div class="delete-icon">
+
+            <i class="fa-solid fa-trash"></i>
+
+        </div>
+
+
+        <!-- POPUP CONTENT -->
+        <h2>Delete task?</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ selectedTask.name }}</strong>? This action cannot be undone.
+        </p>
+
+
+        <!-- POPUP BUTTONS -->
+        <div class="delete-actions">
+
+            <button type="button" class="cancel-delete" (click)="closeDeletePopup()">
+
+                    Cancel
+
+                </button>
+
+
+            <button type="button" class="confirm-delete" (click)="confirmDelete()">
+
+                    Delete
+
+                </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+}

@@ -1,0 +1,394 @@
+$bg: #1d1d1d;
+$panel: #202020;
+$border: #353535;
+$text: #f1f1f1;
+$muted: #858585;
+$red: #b83232;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: $bg;
+  color: $text;
+  font-family: inherit;
+}
+
+// LEFT SECTION
+
+.auth-left {
+  min-height: 100vh;
+  padding: 35px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.auth-content {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 48px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: $red;
+  color: white;
+  font-size: 19px;
+}
+
+// SLIDING FORMS
+
+.forms-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.forms-track {
+  width: 200%;
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.form-panel {
+  flex: 0 0 50%;
+  min-width: 0;
+  padding-right: 0;
+}
+
+.auth-page.signup-mode .forms-track {
+  transform: translateX(-50%);
+}
+
+// HEADINGS
+
+.form-heading {
+  margin-bottom: 30px;
+
+  .eyebrow {
+    color: #d45a5a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 13px;
+  }
+
+  h1 {
+    color: $text;
+    font-size: clamp(27px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    color: $muted;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+// FORMS
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    color: #dedede;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    background: $panel;
+    border: 1px solid $border;
+    border-radius: 7px;
+    outline: none;
+    color: $text;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder {
+      color: #737373;
+    }
+
+    &:focus {
+      border-color: $red;
+      box-shadow: 0 0 0 3px rgba(184, 50, 50, 0.12);
+    }
+  }
+}
+
+.password-field {
+  position: relative;
+
+  input {
+    padding-right: 65px;
+  }
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #d45a5a;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    color: #ff7777;
+  }
+}
+
+.error {
+  color: #ff7777;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+// SUBMIT BUTTON
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  padding: 0 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-radius: 7px;
+  background: $red;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+
+  span {
+    font-size: 19px;
+    transition: transform 0.2s;
+  }
+
+  &:hover {
+    background: #ce4141;
+    transform: translateY(-2px);
+
+    span {
+      transform: translateX(4px);
+    }
+  }
+}
+
+// SWITCH TEXT
+
+.switch-text {
+  margin: 25px 0 10px;
+  color: $muted;
+  font-size: 13px;
+  text-align: center;
+
+  button {
+    border: none;
+    background: transparent;
+    color: #e05a5a;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: #ff8585;
+    }
+  }
+}
+
+.footer-text {
+  color: #686868;
+  font-size: 11px;
+  text-align: center;
+  margin: 25px 0 0;
+}
+
+// RIGHT DESIGN SECTION
+
+.auth-right {
+  position: relative;
+  min-height: 100vh;
+  padding: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 70% 35%,
+      rgba(184, 50, 50, 0.18),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #252020, #151515 65%);
+  border-left: 1px solid #303030;
+}
+
+.right-content {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+}
+
+.visual-mark {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 45px;
+  border: 1px solid rgba(220, 80, 80, 0.5);
+  border-radius: 22px;
+  color: #f07878;
+  font-size: 42px;
+  font-weight: 700;
+  box-shadow: 0 0 55px rgba(184, 50, 50, 0.13);
+}
+
+.right-eyebrow {
+  color: #d45a5a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+}
+
+.right-content h2 {
+  color: white;
+  font-size: clamp(35px, 4vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 0;
+  font-weight: 700;
+
+  span {
+    display: block;
+    color: #c65a5a;
+  }
+}
+
+.right-description {
+  max-width: 370px;
+  margin-top: 23px;
+  color: #969090;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.visual-line {
+  width: 90px;
+  height: 3px;
+  margin-top: 40px;
+  border-radius: 5px;
+  background: $red;
+}
+
+.glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(184, 50, 50, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.glow-one {
+  top: -150px;
+  right: -130px;
+  box-shadow: 0 0 80px rgba(184, 50, 50, 0.08);
+}
+
+.glow-two {
+  bottom: -240px;
+  left: -160px;
+  width: 500px;
+  height: 500px;
+}
+
+.right-footer {
+  position: absolute;
+  bottom: 35px;
+  right: 45px;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+// RESPONSIVE
+
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-right {
+    display: none;
+  }
+
+  .auth-left {
+    padding: 30px 7%;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-left {
+    padding: 24px 20px;
+  }
+
+  .brand {
+    margin-bottom: 35px;
+  }
+
+  .form-heading h1 {
+    font-size: 28px;
+  }
+
+  form {
+    gap: 16px;
+  }
+}
