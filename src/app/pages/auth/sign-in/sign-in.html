@@ -1,306 +1,104 @@
-<div class="auth-page" [class.signup-mode]="isSignUp">
+<div class="auth-page">
 
   <!-- LEFT FORM SECTION -->
-  <section class="auth-left">
+  <div class="auth-left">
 
     <div class="auth-content">
 
+      <!-- BRAND -->
       <div class="brand">
-        <span class="brand-icon">R</span>
+        <div class="brand-icon">R</div>
         <span>Relay</span>
       </div>
 
-      <div class="forms-viewport">
+      <!-- HEADING -->
+      <div class="form-heading">
+        <p class="eyebrow">WELCOME BACK</p>
 
-        <div class="forms-track">
+        <h1>Sign in to your account.</h1>
 
-          <!-- SIGN IN FORM -->
-          <div class="form-panel">
+        <p class="subtitle">
+          Enter your details to continue to your workspace.
+        </p>
+      </div>
 
-            <div class="form-heading">
-              <p class="eyebrow">WELCOME BACK</p>
-              <h1>Sign in to your account.</h1>
-              <p class="subtitle">
-                Enter your details to continue to your workspace.
-              </p>
-            </div>
+      <!-- SIGN IN FORM -->
+      <form #signInForm="ngForm" (ngSubmit)="onSignIn(signInForm)">
 
-            <form [formGroup]="signInForm" (ngSubmit)="onSignIn()">
+        <!-- USERNAME OR EMAIL -->
+        <div class="form-group">
 
-              <div class="form-group">
-                <label for="identifier">Username or Email</label>
+          <label for="identifier">Username or Email</label>
 
-                <input
-                  id="identifier"
-                  type="text"
-                  formControlName="identifier"
-                  placeholder="Enter username or email"
-                  autocomplete="username"
-                />
+          <input type="text" id="identifier" name="identifier" placeholder="Enter username or email" ngModel required
+            pattern="^([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|[A-Za-z][A-Za-z0-9_]{2,})$"
+            #identifier="ngModel" />
 
-                @if (signInForm.get('identifier')?.touched &&
-                     signInForm.get('identifier')?.hasError('required')) {
-                  <small class="error">Username or email is required.</small>
-                }
+          @if (identifier.touched && identifier.errors?.['required']) {
+          <small class="error">Username or email is required.</small>
+          }
 
-                @if (signInForm.get('identifier')?.touched &&
-                     signInForm.get('identifier')?.hasError('pattern')) {
-                  <small class="error">
-                    Enter a valid email or username (at least 3 characters).
-                  </small>
-                }
-              </div>
-
-              <div class="form-group">
-                <label for="loginPassword">Password</label>
-
-                <div class="password-field">
-                  <input
-                    id="loginPassword"
-                    [type]="showSignInPassword ? 'text' : 'password'"
-                    formControlName="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                  />
-
-                  <button
-                    type="button"
-                    class="password-toggle"
-                    (click)="showSignInPassword = !showSignInPassword">
-                    {{ showSignInPassword ? 'Hide' : 'Show' }}
-                  </button>
-                </div>
-
-                @if (signInForm.get('password')?.touched &&
-                     signInForm.get('password')?.hasError('required')) {
-                  <small class="error">Password is required.</small>
-                }
-
-                @if (signInForm.get('password')?.touched &&
-                     signInForm.get('password')?.hasError('minlength')) {
-                  <small class="error">
-                    Password must contain at least 8 characters.
-                  </small>
-                }
-              </div>
-
-              <button type="submit" class="submit-btn">
-                Sign In <span>→</span>
-              </button>
-
-            </form>
-
-            <p class="switch-text">
-              Don't have an account?
-              <button type="button" (click)="switchMode()">
-                Sign Up
-              </button>
-            </p>
-
-          </div>
-
-
-          <!-- SIGN UP FORM -->
-          <div class="form-panel">
-
-            <div class="form-heading">
-              <p class="eyebrow">GET STARTED</p>
-              <h1>Create your account.</h1>
-              <p class="subtitle">
-                Fill in your details to join your workspace.
-              </p>
-            </div>
-
-            <form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
-
-              <div class="form-group">
-                <label for="fullName">Full Name</label>
-
-                <input
-                  id="fullName"
-                  type="text"
-                  formControlName="fullName"
-                  placeholder="Enter your full name"
-                  autocomplete="name"
-                />
-
-                @if (signUpForm.get('fullName')?.touched &&
-                     signUpForm.get('fullName')?.hasError('required')) {
-                  <small class="error">Full name is required.</small>
-                }
-
-                @if (signUpForm.get('fullName')?.touched &&
-                     signUpForm.get('fullName')?.hasError('minlength')) {
-                  <small class="error">Name must contain at least 3 characters.</small>
-                }
-
-                @if (signUpForm.get('fullName')?.touched &&
-                     signUpForm.get('fullName')?.hasError('pattern')) {
-                  <small class="error">Use letters and spaces only.</small>
-                }
-              </div>
-
-              <div class="form-group">
-                <label for="username">Username</label>
-
-                <input
-                  id="username"
-                  type="text"
-                  formControlName="username"
-                  placeholder="Choose a username"
-                  autocomplete="username"
-                />
-
-                @if (signUpForm.get('username')?.touched &&
-                     signUpForm.get('username')?.hasError('required')) {
-                  <small class="error">Username is required.</small>
-                }
-
-                @if (signUpForm.get('username')?.touched &&
-                     (signUpForm.get('username')?.hasError('minlength') ||
-                      signUpForm.get('username')?.hasError('maxlength'))) {
-                  <small class="error">Username must be 3–20 characters.</small>
-                }
-
-                @if (signUpForm.get('username')?.touched &&
-                     signUpForm.get('username')?.hasError('pattern')) {
-                  <small class="error">
-                    Start with a letter. Use letters, numbers or underscores.
-                  </small>
-                }
-              </div>
-
-              <div class="form-group">
-                <label for="signupEmail">Email Address</label>
-
-                <input
-                  id="signupEmail"
-                  type="email"
-                  formControlName="email"
-                  placeholder="you@example.com"
-                  autocomplete="email"
-                />
-
-                @if (signUpForm.get('email')?.touched &&
-                     signUpForm.get('email')?.hasError('required')) {
-                  <small class="error">Email is required.</small>
-                }
-
-                @if (signUpForm.get('email')?.touched &&
-                     signUpForm.get('email')?.hasError('email')) {
-                  <small class="error">Enter a valid email address.</small>
-                }
-              </div>
-
-              <div class="form-group">
-                <label for="phone">Phone Number</label>
-
-                <input
-                  id="phone"
-                  type="tel"
-                  formControlName="phone"
-                  placeholder="Enter phone number"
-                  autocomplete="tel"
-                />
-
-                @if (signUpForm.get('phone')?.touched &&
-                     signUpForm.get('phone')?.hasError('required')) {
-                  <small class="error">Phone number is required.</small>
-                }
-
-                @if (signUpForm.get('phone')?.touched &&
-                     signUpForm.get('phone')?.hasError('pattern')) {
-                  <small class="error">
-                    Enter 10–15 digits, optionally starting with +.
-                  </small>
-                }
-              </div>
-
-              <div class="form-group">
-                <label for="signupPassword">Password</label>
-
-                <div class="password-field">
-                  <input
-                    id="signupPassword"
-                    [type]="showSignUpPassword ? 'text' : 'password'"
-                    formControlName="password"
-                    placeholder="Create a password"
-                    autocomplete="new-password"
-                  />
-
-                  <button
-                    type="button"
-                    class="password-toggle"
-                    (click)="showSignUpPassword = !showSignUpPassword">
-                    {{ showSignUpPassword ? 'Hide' : 'Show' }}
-                  </button>
-                </div>
-
-                @if (signUpForm.get('password')?.touched &&
-                     signUpForm.get('password')?.hasError('required')) {
-                  <small class="error">Password is required.</small>
-                }
-
-                @if (signUpForm.get('password')?.touched &&
-                     signUpForm.get('password')?.hasError('minlength')) {
-                  <small class="error">Use at least 8 characters.</small>
-                }
-              </div>
-
-              <div class="form-group">
-                <label for="confirmPassword">Confirm Password</label>
-
-                <div class="password-field">
-                  <input
-                    id="confirmPassword"
-                    [type]="showConfirmPassword ? 'text' : 'password'"
-                    formControlName="confirmPassword"
-                    placeholder="Confirm your password"
-                    autocomplete="new-password"
-                  />
-
-                  <button
-                    type="button"
-                    class="password-toggle"
-                    (click)="showConfirmPassword = !showConfirmPassword">
-                    {{ showConfirmPassword ? 'Hide' : 'Show' }}
-                  </button>
-                </div>
-
-                @if (signUpForm.get('confirmPassword')?.touched &&
-                     signUpForm.get('confirmPassword')?.hasError('required')) {
-                  <small class="error">Please confirm your password.</small>
-                }
-
-                @if (signUpForm.hasError('passwordMismatch') &&
-                     signUpForm.get('confirmPassword')?.touched) {
-                  <small class="error">Passwords do not match.</small>
-                }
-              </div>
-
-              <button type="submit" class="submit-btn">
-                Create Account <span>→</span>
-              </button>
-
-            </form>
-
-            <p class="switch-text">
-              Already have an account?
-              <button type="button" (click)="switchMode()">
-                Sign In
-              </button>
-            </p>
-
-          </div>
+          @if (identifier.touched && identifier.errors?.['pattern']) {
+          <small class="error">Enter a valid username or email.</small>
+          }
 
         </div>
-      </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+
+          <label for="password">Password</label>
+
+          <div class="password-field">
+            <input id="password" name="password" [type]="showPassword ? 'text' : 'password'"
+              placeholder="Enter your password" ngModel required pattern="^[A-Z](?=.*[0-9])(?=.*[^A-Za-z0-9]).{7,}$"
+              #password="ngModel" />
+            <button type="button" class="password-toggle" (click)="showPassword = !showPassword">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+          @if (password.touched && password.errors?.['required']) {
+          <small class="error">
+            Password is required.
+          </small>
+          }
+
+          @if (password.touched && password.errors?.['pattern']) {
+          <small class="error">
+            Password must start with a capital letter, contain at least
+            8 characters, one number and one special character.
+          </small>
+          }
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div class="forgot-link">
+          <a routerLink="/forgot-password">Forgot Password?</a>
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button type="submit" class="submit-btn">
+          Sign In
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <!-- SIGN UP LINK -->
+      <p class="switch-text">
+        Don't have an account?
+        <a routerLink="/sign-up">Sign Up</a>
+      </p>
 
     </div>
 
-    <p class="footer-text">© 2026 Relay. All rights reserved.</p>
+    <!-- FOOTER -->
+    <p class="footer">
+      © 2026 Relay. All rights reserved.
+    </p>
 
-  </section>
+  </div>
 
 
   <!-- RIGHT DESIGN SECTION -->
@@ -312,6 +110,8 @@
     <div class="right-content">
 
       <div class="visual-mark">R</div>
+      <br>
+      <br>
 
       <p class="right-eyebrow">WORK SMARTER. MOVE FASTER.</p>
 
@@ -329,9 +129,7 @@
 
     </div>
 
-    <div class="right-footer">
-      YOUR WORKSPACE. YOUR FLOW.
-    </div>
+    
 
   </section>
 

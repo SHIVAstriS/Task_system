@@ -9,9 +9,9 @@
         </div>
 
         <button class="create-btn" (click)="openCreateTask()">
-      <i class="fa-solid fa-plus"></i>
-      Create Task
-    </button>
+            <i class="fa-solid fa-plus"></i>
+            Create Task
+        </button>
     </div>
 
     <!-- Statistics Cards -->
@@ -160,34 +160,140 @@
             </div>
 
             <button class="action-item" (click)="openCreateTask()">
-        <div class="action-icon">
-          <i class="fa-solid fa-plus"></i>
-        </div>
+                <div class="action-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
 
-        <div class="action-text">
-          <strong>Create New Task</strong>
-          <span>Add a task to your workspace</span>
-        </div>
+                <div class="action-text">
+                    <strong>Create New Task</strong>
+                    <span>Add a task to your workspace</span>
+                </div>
 
-        <i class="fa-solid fa-arrow-right action-arrow"></i>
-      </button>
+                <i class="fa-solid fa-arrow-right action-arrow"></i>
+            </button>
 
             <button class="action-item" (click)="openAllTasks()">
-        <div class="action-icon">
-          <i class="fa-solid fa-list-check"></i>
-        </div>
+                <div class="action-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
 
-        <div class="action-text">
-          <strong>View All Tasks</strong>
-          <span>Manage and track your tasks</span>
-        </div>
+                <div class="action-text">
+                    <strong>View All Tasks</strong>
+                    <span>Manage and track your tasks</span>
+                </div>
 
-        <i class="fa-solid fa-arrow-right action-arrow"></i>
-      </button>
+                <i class="fa-solid fa-arrow-right action-arrow"></i>
+            </button>
 
         </div>
 
     </div>
+
+
+    <!-- TASK INTELLIGENCE -->
+    <div class="dashboard-card task-intelligence">
+
+        <div class="card-header">
+            <div>
+                <h3>Task Intelligence</h3>
+                <p>Track task distribution by status and priority</p>
+            </div>
+
+            <span class="live-label">LIVE TRACKING</span>
+        </div>
+
+        <div class="intelligence-content">
+
+            <!-- STATUS SECTION -->
+            <div class="intelligence-status">
+
+                <h4>Status Distribution</h4>
+
+                <div class="status-overview">
+
+                    <div class="intelligence-circle" [style.background]="
+                    'conic-gradient(#b83232 ' +
+                    completionPercentage +
+                    '%, var(--chart-track) 0)'">
+
+                        <div class="intelligence-circle-inner">
+                            <strong>{{ completionPercentage }}%</strong>
+                            <span>Completed</span>
+                        </div>
+
+                    </div>
+
+                    <div class="status-details">
+
+                        <div class="intelligence-item">
+                            <span class="intelligence-dot todo-dot"></span>
+                            <span>To Do</span>
+                            <strong>{{ todoTasks }}</strong>
+                        </div>
+
+                        <div class="intelligence-item">
+                            <span class="intelligence-dot progress-dot"></span>
+                            <span>In Progress</span>
+                            <strong>{{ inProgressTasks }}</strong>
+                        </div>
+
+                        <div class="intelligence-item">
+                            <span class="intelligence-dot completed-dot"></span>
+                            <span>Completed</span>
+                            <strong>{{ completedTasks }}</strong>
+                        </div>
+
+                        <div class="intelligence-item">
+                            <span class="intelligence-dot overdue-dot"></span>
+                            <span>Overdue</span>
+                            <strong>{{ overdueTasks }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRIORITY SECTION -->
+            <div class="intelligence-priority">
+
+                <h4>Priority Breakdown</h4>
+
+                <div class="priority-overview">
+
+                    <div class="priority-box urgent-box">
+                        <span>URGENT</span>
+                        <strong>{{ urgentTasks }}</strong>
+                        <small>Tasks</small>
+                    </div>
+
+                    <div class="priority-box high-box">
+                        <span>HIGH</span>
+                        <strong>{{ highTasks }}</strong>
+                        <small>Tasks</small>
+                    </div>
+
+                    <div class="priority-box medium-box">
+                        <span>MEDIUM</span>
+                        <strong>{{ mediumTasks }}</strong>
+                        <small>Tasks</small>
+                    </div>
+
+                    <div class="priority-box low-box">
+                        <span>LOW</span>
+                        <strong>{{ lowTasks }}</strong>
+                        <small>Tasks</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <!-- Recent Tasks -->
     <div class="dashboard-card recent-tasks">
@@ -199,9 +305,9 @@
             </div>
 
             <button class="view-all-btn" (click)="openAllTasks()">
-        View All
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
+                View All
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
         </div>
 
         <div class="table-wrapper">
@@ -234,15 +340,20 @@
                         <td>{{ task.project }}</td>
 
                         <td>
-                            <span class="priority" [class.urgent]="task.priority === 'Urgent'" [class.high]="task.priority === 'High'" [class.medium]="task.priority === 'Medium'" [class.low]="task.priority === 'Low'">
-                  {{ task.priority }}
-                </span>
+                            <span class="priority" [class.urgent]="task.priority === 'Urgent'"
+                                [class.high]="task.priority === 'High'" [class.medium]="task.priority === 'Medium'"
+                                [class.low]="task.priority === 'Low'">
+                                {{ task.priority }}
+                            </span>
                         </td>
 
                         <td>
-                            <span class="status" [class.status-completed]="task.status === 'Completed'" [class.status-progress]="task.status === 'In Progress'" [class.status-overdue]="task.status === 'Overdue'" [class.status-todo]="task.status === 'Todo'">
-                  {{ task.status }}
-                </span>
+                            <span class="status" [class.status-completed]="task.status === 'Completed'"
+                                [class.status-progress]="task.status === 'In Progress'"
+                                [class.status-overdue]="task.status === 'Overdue'"
+                                [class.status-todo]="task.status === 'Todo'">
+                                {{ task.status }}
+                            </span>
                         </td>
 
                         <td>{{ task.dueDate || '-' }}</td>

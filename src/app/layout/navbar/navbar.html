@@ -30,37 +30,66 @@
       <span class="current-page">{{ currentPage }}</span>
     </div>
 
+
     <!-- Navbar Actions -->
+
+    <!-- NAVBAR ACTIONS -->
     <div class="navbar-actions">
 
       <!-- Search -->
       <div class="search-box">
-
-        <svg viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m16 16 4 4" />
-        </svg>
-
+        <i class="fa-solid fa-magnifying-glass"></i>
         <input type="text" placeholder="Search anything..." />
-
-
-
       </div>
 
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" type="button" (click)="toggleTheme()"
+        [attr.aria-label]="themeService.isLightMode ? 'Switch to dark mode' : 'Switch to light mode'">
+        <i [class]="themeService.isLightMode
+        ? 'fa-solid fa-moon'
+        : 'fa-solid fa-sun'">
+        </i>
+      </button>
+
       <!-- Notification -->
-      <button class="notification">
-        <svg viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-          <path d="M10 21h4" />
-        </svg>
+      <button class="notification" type="button">
+        <i class="fa-regular fa-bell"></i>
       </button>
 
       <!-- Profile -->
-      <div class="profile">
-        S
+      <div class="profile-container">
+
+        <button class="profile" type="button" (click)="toggleProfileMenu()" aria-label="Open profile menu"
+          [attr.aria-expanded]="showProfileMenu">
+          S
+        </button>
+
+        @if (showProfileMenu) {
+        <div class="profile-dropdown">
+
+          <div class="profile-info">
+            <div class="profile-avatar">S</div>
+
+            <div>
+              <strong>User</strong>
+              <span>Relay Account</span>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <button class="signout-btn" (click)="signOut()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sign Out
+          </button>
+
+        </div>
+        }
+
       </div>
 
     </div>
+
 
   </div>
 

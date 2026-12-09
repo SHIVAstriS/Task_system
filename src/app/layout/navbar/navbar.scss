@@ -214,6 +214,133 @@ $red: #b83232;
   font-size: 13px;
 }
 
+/* PROFILE DROPDOWN */
+
+.profile-container {
+  position: relative;
+}
+
+.profile {
+  border: 1px solid #806c61;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #d65b5b;
+    transform: scale(1.05);
+  }
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 210px;
+  padding: 12px;
+  background: #242424;
+  border: 1px solid #3b3b3b;
+  border-radius: 9px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 1100;
+  animation: dropdownOpen 0.2s ease;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 3px 12px;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    color: #f1f1f1;
+    font-size: 13px;
+  }
+
+  span {
+    color: #858585;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+}
+
+.profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #806c61;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #383838;
+  margin: 3px 0 8px;
+}
+
+.signout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #e36b6b;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(184, 50, 50, 0.13);
+  }
+}
+
+.signout-icon {
+  font-size: 17px;
+}
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #d5d5d5;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #303030;
+    border-color: #404040;
+  }
+}
+@keyframes dropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 
 /* TABLET */
 @media (max-width: 900px) {

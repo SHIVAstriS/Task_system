@@ -1,19 +1,30 @@
+
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from '../../services/auth';
+import { ThemeService } from '../../services/theme';
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
   imports: [],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
 export class Navbar {
+
+
   @Input() currentPage = 'Dashboard';
-   @Output() toggleSidebar = new EventEmitter<void>();
+  @Output() toggleSidebar = new EventEmitter<void>();
 
+  showProfileMenu = false;
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    public authService: AuthService,
+    public themeService: ThemeService
+  ) {
 
     this.updatePageName();
 
@@ -24,6 +35,9 @@ export class Navbar {
       .subscribe(() => {
         this.updatePageName();
       });
+  }
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
   }
 
   updatePageName() {
@@ -39,5 +53,15 @@ export class Navbar {
     };
 
     this.currentPage = pageNames[page] || page;
+  }
+
+  toggleProfileMenu(): void {
+    this.showProfileMenu = !this.showProfileMenu;
+  }
+
+  signOut(): void {
+    this.authService.logout();
+    this.showProfileMenu = false;
+    this.router.navigateByUrl('/sign-in');
   }
 }

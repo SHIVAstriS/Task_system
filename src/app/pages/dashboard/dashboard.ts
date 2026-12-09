@@ -25,8 +25,14 @@ export class Dashboard implements OnDestroy {
     });
   }
 
+  // Total tasks
   get totalTasks(): number {
     return this.tasks.length;
+  }
+
+  // Status tracking
+  get todoTasks(): number {
+    return this.tasks.filter(task => task.status === 'To Do').length;
   }
 
   get inProgressTasks(): number {
@@ -41,6 +47,24 @@ export class Dashboard implements OnDestroy {
     return this.tasks.filter(task => task.status === 'Overdue').length;
   }
 
+  // Priority tracking
+  get urgentTasks(): number {
+    return this.tasks.filter(task => task.priority?.toLowerCase() === 'urgent').length;
+  }
+
+  get highTasks(): number {
+    return this.tasks.filter(task => task.priority?.toLowerCase() === 'high').length;
+  }
+
+  get mediumTasks(): number {
+    return this.tasks.filter(task => task.priority?.toLowerCase() === 'medium').length;
+  }
+
+  get lowTasks(): number {
+    return this.tasks.filter(task => task.priority?.toLowerCase() === 'low').length;
+  }
+
+  // Completion percentage
   get completionPercentage(): number {
     if (this.totalTasks === 0) return 0;
 
@@ -59,6 +83,7 @@ export class Dashboard implements OnDestroy {
     return Math.round((this.overdueTasks / this.totalTasks) * 100);
   }
 
+  // Recent tasks
   get recentTasks(): TaskItem[] {
     return [...this.tasks]
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))

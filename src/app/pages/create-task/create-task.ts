@@ -32,7 +32,6 @@ export class CreateTask {
     private route: ActivatedRoute,
     private taskService: TaskService
   ) {
-
     this.editTaskId = this.route.snapshot.queryParamMap.get('id');
 
     if (this.editTaskId) {
@@ -40,8 +39,7 @@ export class CreateTask {
     }
   }
 
-
-  // Load existing task details into the form
+  // Load existing task details
   loadTaskForEditing(taskId: string): void {
 
     const task = this.taskService.getTaskById(taskId);
@@ -60,24 +58,27 @@ export class CreateTask {
     this.dueDate = task.dueDate;
   }
 
-
-  // Save new task or update existing task
-  saveTask(form: NgForm): void {
+  // Validate start and due dates
+  validateDates(): void {
 
     this.dateError = '';
-
-    if (form.invalid) {
-      form.control.markAllAsTouched();
-      return;
-    }
 
     if (
       this.startDate &&
       this.dueDate &&
       this.dueDate < this.startDate
     ) {
-      this.dateError =
-        'Due date cannot be earlier than start date.';
+      this.dateError = 'Due date cannot be earlier than start date.';
+    }
+  }
+
+  // Save or update task
+  saveTask(form: NgForm): void {
+
+    this.validateDates();
+
+    if (form.invalid || this.dateError) {
+      form.control.markAllAsTouched();
       return;
     }
 
@@ -96,7 +97,7 @@ export class CreateTask {
           this.taskService.getTaskById(this.editTaskId)?.createdAt
           ?? new Date().toISOString().slice(0, 10)
       };
-         
+
       this.taskService.updateTask(updatedTask);
 
     } else {
@@ -115,7 +116,6 @@ export class CreateTask {
 
     this.router.navigate(['/all-tasks']);
   }
-
 
   cancelTask(): void {
     this.router.navigate(['/all-tasks']);

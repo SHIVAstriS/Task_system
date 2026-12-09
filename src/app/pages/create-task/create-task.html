@@ -10,7 +10,8 @@
         <h1>{{ editTaskId ? 'Edit task' : 'Create task' }}</h1>
 
         <p class="page-description">
-            {{ editTaskId ? 'Update task details, assignment, and schedule.' : 'Set a clear outcome, choose an owner, and schedule the work.' }}
+            {{ editTaskId ? 'Update task details, assignment, and schedule.' : 'Set a clear outcome, choose an owner,
+            and schedule the work.' }}
         </p>
 
     </div>
@@ -32,7 +33,8 @@
 
                 <label for="taskTitle">Task title *</label>
 
-                <input type="text" id="taskTitle" name="taskTitle" placeholder="Enter task name" [(ngModel)]="taskTitle" required />
+                <input type="text" id="taskTitle" name="taskTitle" placeholder="Enter task name" [(ngModel)]="taskTitle"
+                    required />
 
             </div>
 
@@ -44,7 +46,8 @@
 
                     <label for="employee">Employee name *</label>
 
-                    <input type="text" id="employee" name="employee" placeholder="Enter employee name" [(ngModel)]="employee" required />
+                    <input type="text" id="employee" name="employee" placeholder="Enter employee name"
+                        [(ngModel)]="employee" required />
 
                 </div>
 
@@ -53,7 +56,8 @@
 
                     <label for="project">Project name</label>
 
-                    <input type="text" id="project" name="project" placeholder="Enter project name" [(ngModel)]="project" />
+                    <input type="text" id="project" name="project" placeholder="Enter project name"
+                        [(ngModel)]="project" required />
 
                 </div>
 
@@ -104,7 +108,7 @@
 
                     <label for="startDate">Start date</label>
 
-                    <input type="date" id="startDate" name="startDate" [(ngModel)]="startDate" />
+                    <input type="date" id="startDate" name="startDate" [(ngModel)]="startDate" required />
 
                 </div>
 
@@ -113,7 +117,8 @@
 
                     <label for="dueDate">Due date *</label>
 
-                    <input type="date" id="dueDate" name="dueDate" [(ngModel)]="dueDate" [min]="startDate || null" required />
+                    <input type="date" id="dueDate" name="dueDate" [(ngModel)]="dueDate" [min]="startDate || null"
+                        required />
 
                 </div>
 
@@ -137,11 +142,8 @@
 
                 </button>
 
-
-                <button type="submit" class="save-btn">
-
+                <button type="submit" class="save-btn" [disabled]="taskForm.invalid || !!dateError">
                     {{ editTaskId ? 'Update task' : 'Save task' }}
-
                 </button>
 
             </div>

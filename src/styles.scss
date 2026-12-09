@@ -1,8 +1,144 @@
+
 @import "bootstrap-icons/font/bootstrap-icons.css";
 @import "@fortawesome/fontawesome-free/css/all.min.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+// ----------------------------------
+// GLOBAL RESET
+// ----------------------------------
+
+* {
+  box-sizing: border-box;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
+  min-height: 100%;
   overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background: var(--app-bg);
+  color: var(--text-color);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+// ----------------------------------
+// DARK MODE (DEFAULT)
+// ----------------------------------
+
+:root {
+  color-scheme: dark;
+
+  --app-bg: #1d1d1d;
+  --panel-bg: #202020;
+  --surface-bg: #242424;
+  --input-bg: #181818;
+
+  --text-color: #f1f1f1;
+  --muted-color: #858585;
+  --border-color: #353535;
+
+  --chart-track: #353535;
+}
+
+// ----------------------------------
+// LIGHT MODE
+// ----------------------------------
+
+body.light-mode {
+  color-scheme: light;
+
+  --app-bg: #ffffff;
+  --panel-bg: #ffffff;
+  --surface-bg: #f5f5f5;
+  --input-bg: #ffffff;
+
+  --text-color: #222222;
+  --muted-color: #666666;
+  --border-color: #dddddd;
+
+  --chart-track: #e5e5e5;
+}
+
+// ----------------------------------
+// GLOBAL TYPOGRAPHY
+// ----------------------------------
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+label,
+th {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font-size: 13px;
+}
+
+// ----------------------------------
+// COMMON THEME TRANSITIONS
+// ----------------------------------
+
+.main-layout,
+.main-content,
+.content-wrapper,
+.page-content,
+.dashboard-page,
+.all-tasks-page,
+.create-task-page,
+.calendar-page,
+.sidebar,
+.navbar,
+.card,
+.task-card,
+.stat-card,
+.dashboard-card,
+.form-section,
+.calendar-container,
+.table-container {
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
